@@ -1,0 +1,5 @@
+.income-panel { overflow: hidden; }
+.income-panel table { min-width: 650px; }
+.income-panel tfoot td { border-top: 1px solid var(--border); background: var(--surface-subtle); }
+.total-label { text-align: right; color: var(--muted); font-weight: 600; }
+.total-value { font-weight: 700; }

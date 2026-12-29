@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jobs · GILTECH Gfx Ent</title>
+  <link rel="stylesheet" href="global.css"><link rel="stylesheet" href="jobs.css">
+  <script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body data-page="jobs">
+  <div id="app-root">
+    <section class="page-heading"><div><h1>Jobs</h1><p>Manage production, quotes, and customer pickups.</p></div><div class="heading-actions"><button class="button button-primary" data-action="new-order">+ New Order</button></div></section>
+    <section class="panel job-panel">
+      <div class="tabs" role="tablist">
+        <button class="tab-button active" data-status="active" role="tab">Active Queue</button>
+        <button class="tab-button" data-status="completed" role="tab">Completed Works</button>
+        <button class="tab-button" data-status="quotes" role="tab">Proforma Quotes</button>
+        <button class="tab-button" data-status="picked" role="tab">Picked-Up Archives</button>
+      </div>
+      <div class="job-toolbar"><div class="toolbar"><input id="jobs-search" class="input search-input" type="search" placeholder="Search jobs, client, service..." aria-label="Search jobs"><input id="jobs-month" class="input month-input" type="month" aria-label="Filter by month"></div><span class="muted">Select Finish when production is complete.</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Job / Date</th><th>Client / Service</th><th class="text-right">Qty</th><th class="text-right">Total</th><th>Status</th><th>Due</th><th>Action</th></tr></thead><tbody id="jobs-table-body"></tbody></table></div>
+    </section>
+  </div>
+</body>
+</html>

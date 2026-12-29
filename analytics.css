@@ -1,0 +1,5 @@
+.analytics-panel { overflow: hidden; }
+.analytics-panel table { min-width: 850px; }
+.analytics-panel td:first-child { min-width: 190px; }
+.progress-track { height: 4px; margin-top: 6px; overflow: hidden; border-radius: 4px; background: var(--surface-subtle); }
+.progress-fill { display: block; height: 100%; border-radius: inherit; background: var(--accent); }

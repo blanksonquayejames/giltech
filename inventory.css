@@ -1,0 +1,10 @@
+.inventory-layout { grid-template-columns: minmax(240px, .7fr) minmax(0, 1.8fr); }
+.inventory-layout > .panel { overflow: hidden; }
+.inventory-layout form { padding: 0; }
+.inventory-layout .table-wrap { min-height: 250px; }
+.inventory-layout td:first-child { min-width: 150px; }
+.inventory-layout td:nth-child(6) { min-width: 90px; }
+.inventory-layout .panel-body { padding: 14px; }
+@media (max-width: 760px) {
+  .inventory-layout { grid-template-columns: minmax(0, 1fr); }
+}

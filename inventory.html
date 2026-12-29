@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory · GILTECH Gfx Ent</title>
+  <link rel="stylesheet" href="global.css"><link rel="stylesheet" href="inventory.css">
+  <script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body data-page="inventory">
+  <div id="app-root">
+    <section class="page-heading"><div><h1>Inventory</h1><p>Track material stock, valuation, and reorder levels.</p></div></section>
+    <section class="three-kpis">
+      <article class="panel mini-kpi"><div class="kpi-label">Live Stock Valuation</div><div class="kpi-value money" id="inventory-valuation">GHS 0.00</div><div class="kpi-detail">Quantity × unit cost</div></article>
+      <article class="panel mini-kpi"><div class="kpi-label">Active Stock SKUs</div><div class="kpi-value number" id="inventory-sku-count">0</div><div class="kpi-detail">Tracked items</div></article>
+      <article class="panel mini-kpi"><div class="kpi-label">Reorder Alerts</div><div class="kpi-value number" id="inventory-alert-count">0</div><div class="kpi-detail">At or below reorder point</div></article>
+    </section>
+    <section class="two-column inventory-layout">
+      <article class="panel">
+        <div class="panel-header"><span class="panel-title">Add stock item</span></div>
+        <div class="panel-body"><form id="stock-form">
+          <div class="form-grid">
+            <div class="field field-wide"><label for="stock-name">Item name</label><input id="stock-name" class="input" name="name" required placeholder="e.g. A3 Gloss Paper"></div>
+            <div class="field"><label for="stock-category">Category</label><select id="stock-category" class="select" name="category"><option>Paper</option><option>Garments</option><option>Embroidery</option><option>Ink & Toner</option><option>Signage</option><option>Other</option></select></div>
+            <div class="field"><label for="stock-qty">Quantity</label><input id="stock-qty" class="input numeric" name="quantity" type="number" min="0" step="1" value="0" required></div>
+            <div class="field"><label for="stock-cost">Unit cost (GHS)</label><input id="stock-cost" class="input numeric" name="unitCost" type="number" min="0" step=".01" required></div>
+            <div class="field"><label for="stock-reorder">Reorder at</label><input id="stock-reorder" class="input numeric" name="reorderAt" type="number" min="0" step="1" value="5" required></div>
+          </div>
+          <div class="form-actions"><button class="button button-primary" type="submit">Add to inventory</button></div>
+        </form></div>
+      </article>
+      <article class="panel">
+        <div class="panel-header"><span class="panel-title">Stock ledger</span><span class="muted">Adjust quantities inline</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Item</th><th>Category</th><th class="text-right">On hand</th><th class="text-right">Unit cost</th><th>Level</th><th>Adjust</th></tr></thead><tbody id="inventory-table-body"></tbody></table></div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+.clients-table { min-width: 880px; }
+.clients-table td { white-space: nowrap; }
+.clients-table td:first-child { min-width: 160px; }
+.owing { color: var(--rose); font-weight: 600; }

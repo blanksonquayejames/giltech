@@ -1,0 +1,29 @@
+.sync-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; align-items: start; }
+.sync-panel { overflow: hidden; }
+.sync-panel .panel-body { display: grid; gap: 15px; }
+.sync-status { display: flex; align-items: center; gap: 11px; padding: 12px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface-subtle); }
+.sync-status strong { font-size: 12px; }
+.sync-status .muted { margin-top: 3px; font-size: 10px; }
+.sync-indicator { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
+.sync-info, .usage-head { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; }
+.sync-info { padding-top: 10px; border-top: 1px solid var(--border); color: var(--muted); }
+.sync-info strong { color: var(--text); font-weight: 550; }
+.sync-panel p { margin: 0; font-size: 10px; }
+.storage-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.storage-metrics > div { padding: 14px; border: 1px solid var(--border); border-radius: 5px; }
+.metric-value, .metric-label { display: block; }
+.metric-value { font-size: 18px; font-weight: 670; }
+.metric-label { margin-top: 3px; color: var(--muted); font-size: 10px; }
+.usage-head { margin-bottom: 7px; color: var(--muted); font-size: 10px; }
+.usage-track { height: 6px; overflow: hidden; border-radius: 4px; background: var(--surface-subtle); }
+.usage-track span { display: block; width: 4%; height: 100%; background: var(--green); }
+.archive-box { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--border); border-radius: 5px; }
+.archive-box strong { font-size: 11px; }
+.archive-box .muted { margin-top: 3px; font-size: 10px; }
+.storage-note { padding-top: 11px; border-top: 1px solid var(--border); }
+@media (max-width: 760px) {
+  .sync-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 450px) {
+  .archive-box { align-items: flex-start; flex-direction: column; }
+}

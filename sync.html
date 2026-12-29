@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sync & Storage · GILTECH Gfx Ent</title>
+  <link rel="stylesheet" href="global.css"><link rel="stylesheet" href="sync.css">
+  <script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body data-page="sync">
+  <div id="app-root">
+    <section class="page-heading"><div><h1>Sync & Storage</h1><p>Local database health, workstation sync, and archives.</p></div></section>
+    <section class="sync-grid">
+      <article class="panel sync-panel">
+        <div class="panel-header"><span class="panel-title">Multi-PC LAN Sync Hub</span><span class="badge badge-amber">Offline</span></div>
+        <div class="panel-body">
+          <div class="sync-status"><span class="sync-indicator"></span><div><strong>Offline / Local</strong><div class="muted">Revision #0 · This device</div></div></div>
+          <div class="field"><label for="sync-role">Workstation role</label><select id="sync-role" class="select"><option>Standalone</option><option>Server</option><option>Client</option></select></div>
+          <div class="sync-info"><span>Connection</span><strong>LAN unavailable</strong></div>
+          <div class="sync-info"><span>Last sync</span><strong>Not connected</strong></div>
+          <p class="muted">Offline mode keeps changes in this browser. LAN replication is not connected.</p>
+          <button class="button" data-action="backup-now">Export local backup</button>
+        </div>
+      </article>
+      <article class="panel sync-panel">
+        <div class="panel-header"><span class="panel-title">Disk Media Storage & Database Health</span><span class="badge badge-green">Healthy</span></div>
+        <div class="panel-body">
+          <div class="storage-metrics"><div><span class="metric-value number">20.2 KB</span><span class="metric-label">Vault size</span></div><div><span class="metric-value number">0 Files</span><span class="metric-label">Media Assets</span></div></div>
+          <div class="storage-usage"><div class="usage-head"><span>Local browser storage</span><span>Operational</span></div><div class="usage-track"><span></span></div></div>
+          <div class="archive-box"><div><strong>2025 archive</strong><div class="muted">Export local accounting records</div></div><button class="button" data-action="archive-split">Archive · <span id="archive-year">2025</span> <span aria-hidden="true">⌄</span></button></div>
+          <p class="muted storage-note">Data is stored in this browser's local storage. Export a backup before clearing site data.</p>
+        </div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>

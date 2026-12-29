@@ -1,0 +1,47 @@
+ko<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview · GILTECH Gfx Ent</title>
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <div id="app-root">
+    <section class="page-heading"><div><h1>Overview</h1><p>Operations snapshot · Thursday, 20 February 2025</p></div></section>
+    <section class="kpi-grid" aria-label="Business key performance indicators">
+      <article class="panel kpi-card"><div class="kpi-label">Total Revenue</div><div class="kpi-value money">GHS 8,680.00</div><div class="kpi-detail">Across all service categories</div></article>
+      <article class="panel kpi-card"><div class="kpi-label">Total Cash Collected</div><div class="kpi-value money">GHS 7,100.00</div><div class="kpi-detail">82% of recorded revenue</div></article>
+      <article class="panel kpi-card"><div class="kpi-label">Total Debtors</div><div class="kpi-value money">GHS 1,580.00</div><div class="kpi-detail">2 owing clients</div></article>
+      <article class="panel kpi-card"><div class="kpi-label">Total Operating Costs</div><div class="kpi-value money">GHS 1,570.00</div><div class="kpi-detail">Materials and shop expenses</div></article>
+      <article class="panel kpi-card"><div class="kpi-label">Net Operating Profit</div><div class="kpi-value money">GHS 7,110.00</div><div class="kpi-detail">Revenue less operating costs</div></article>
+    </section>
+    <section class="audit-strip" aria-label="Admin cash audit">
+      <div><div class="audit-label">Admin Cash Audit</div><div class="audit-value">Daily till reconciliation</div></div>
+      <div><div class="audit-label">Expected</div><div class="audit-value money">GHS 5,530.00</div></div>
+      <div><div class="audit-label">Actual Taken</div><div class="audit-value money">GHS 0.00</div></div>
+      <div><div class="audit-label">Variance</div><div class="audit-value money">GHS -5,530.00 <span class="badge badge-rose">Shortage</span></div></div>
+    </section>
+    <div class="section-label">Action Center</div>
+    <section class="action-grid">
+      <a class="panel action-card" href="jobs.html"><span class="action-icon"><svg viewBox="0 0 24 24"><path d="M8 5h-3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 12h8M8 16h5"/></svg></span><span><strong>Production queue</strong><span>Review 4 jobs awaiting action</span></span></a>
+      <a class="panel action-card" href="inventory.html"><span class="action-icon"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></span><span><strong>Stock control</strong><span>Review live stock and reorder alerts</span></span></a>
+      <a class="panel action-card" href="finance.html"><span class="action-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span><strong>Counter & expenses</strong><span>Record shop income or expenses</span></span></a>
+      <a class="panel action-card" href="analytics.html"><span class="action-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m8 14 4-4 4 3 5-7"/></svg></span><span><strong>Business analytics</strong><span>Service revenue and margin mix</span></span></a>
+    </section>
+    <section class="split-grid dashboard-lists">
+      <article class="panel">
+        <div class="panel-header"><span class="panel-title">Latest Active Orders</span><a class="text-link" href="jobs.html">All jobs</a></div>
+        <div class="table-wrap"><table><thead><tr><th>Job / Date</th><th>Client / Service</th><th class="text-right">Qty</th><th class="text-right">Total</th><th>Status</th><th>Due</th><th></th></tr></thead><tbody id="dashboard-jobs-body"></tbody></table></div>
+      </article>
+      <article class="panel">
+        <div class="panel-header"><span class="panel-title">Priority Client Balances</span><a class="text-link" href="clients.html">Directory</a></div>
+        <div class="table-wrap"><table><thead><tr><th>Client</th><th class="text-right">Balance owing</th></tr></thead><tbody id="dashboard-clients-body"></tbody></table></div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>

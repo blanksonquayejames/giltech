@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balance Sheet · GILTECH Gfx Ent</title>
+  <link rel="stylesheet" href="global.css"><link rel="stylesheet" href="balance-sheet.css">
+  <script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body data-page="balance-sheet">
+  <div id="app-root">
+    <section class="page-heading"><div><h1>Balance Sheet</h1><p>Management overrides and live position summary.</p></div><div class="heading-actions"><span class="badge badge-blue">Draft · Local</span></div></section>
+    <section class="balance-layout">
+      <article class="panel overrides-panel">
+        <div class="panel-header"><span class="panel-title">Period & overrides</span></div>
+        <div class="panel-body">
+          <div class="field lock-field"><label for="lock-period">Lock Period</label><input id="lock-period" class="input numeric" type="date" value="2025-02-28"></div>
+          <div class="override-grid">
+            <div class="field"><label for="override-inventory">Manual Inventory Override (GHS)</label><input id="override-inventory" class="input numeric" type="number" data-override="inventory" value="6400" min="0" step=".01"></div>
+            <div class="field"><label for="override-machinery">Machinery Gross (GHS)</label><input id="override-machinery" class="input numeric" type="number" data-override="machinery" value="95000" min="0" step=".01"></div>
+            <div class="field"><label for="override-depreciation">Accum. Depreciation (GHS)</label><input id="override-depreciation" class="input numeric" type="number" data-override="depreciation" value="14500" min="0" step=".01"></div>
+            <div class="field"><label for="override-payables">Supplier Payables (GHS)</label><input id="override-payables" class="input numeric" type="number" data-override="payables" value="2200" min="0" step=".01"></div>
+            <div class="field"><label for="override-loans">Equipment Loans (GHS)</label><input id="override-loans" class="input numeric" type="number" data-override="loans" value="12000" min="0" step=".01"></div>
+            <div class="field"><label for="override-overhead">Factory Depr. Overhead (GHS)</label><input id="override-overhead" class="input numeric" type="number" data-override="overhead" value="950" min="0" step=".01"></div>
+            <div class="field"><label for="override-drawings">Owner Drawings (GHS)</label><input id="override-drawings" class="input numeric" type="number" data-override="drawings" value="1500" min="0" step=".01"></div>
+          </div>
+          <p class="override-note">Changes are saved locally and recalculate the summary immediately.</p>
+        </div>
+      </article>
+      <article class="panel summary-panel">
+        <div class="panel-header"><span class="panel-title">Balance Sheet Summary</span><span class="badge badge-green">Live</span></div>
+        <div class="panel-body">
+          <div class="summary-group"><div class="summary-section-title">Assets</div><div class="summary-row"><span>Cash & cash equivalents</span><strong class="money">GHS 7,100.00</strong></div><div class="summary-row"><span>Accounts receivable</span><strong class="money">GHS 1,580.00</strong></div><div class="summary-row"><span>Inventory</span><strong class="money" id="sheet-inventory"></strong></div><div class="summary-row"><span>Net Machinery</span><strong class="money" id="sheet-machinery-net"></strong></div><div class="summary-row summary-total"><span>Total Assets</span><strong class="money" id="sheet-assets"></strong></div></div>
+          <div class="summary-group"><div class="summary-section-title">Liabilities & Equity</div><div class="summary-row"><span>Supplier Payables + Equipment Loans</span><strong class="money" id="sheet-liabilities"></strong></div><div class="summary-row"><span>Factory Depreciation Overhead</span><strong class="money" id="sheet-overhead"></strong></div><div class="summary-row"><span>Owner Drawings</span><strong class="money" id="sheet-drawings"></strong></div><div class="summary-row summary-total"><span>Adjusted Owner Equity</span><strong class="money" id="sheet-equity"></strong></div></div>
+          <div class="balance-check"><span>Position check</span><strong class="money" id="sheet-balance-status"></strong></div>
+          <p class="muted summary-footnote">Summary includes fixed cash and receivables from the current operating snapshot.</p>
+        </div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>
