@@ -4,3 +4,14 @@
 .dashboard-lists th:last-child, .dashboard-lists td:last-child { white-space: nowrap; }
 .text-link { color: var(--accent); font-size: 10px; font-weight: 550; }
 .text-link:hover { text-decoration: underline; }
+.period-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.date-control { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; }
+.date-control .input { width: 142px; }
+@media (max-width: 760px) {
+  .dashboard-toolbar > .period-controls { width: 100%; }
+  .dashboard-toolbar > .heading-actions { width: 100%; }
+}
+@media (max-width: 360px) {
+  .date-control { flex: 1 1 100%; }
+  .date-control .input { flex: 1; width: auto; }
+}

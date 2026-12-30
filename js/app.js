@@ -45,7 +45,7 @@
         return '<a class="nav-link ' + (page === item[0] ? "active" : "") + '" href="' + item[0] + '.html" aria-label="' + item[1] + '">' + icons[item[2]] + '<span class="nav-text">' + item[1] + "</span>" + (item[0] === "jobs" ? '<span class="nav-badge">4</span>' : "") + "</a>";
       }).join("") + "</div>";
     }).join("");
-    root.innerHTML = '<div class="app-shell"><aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark">G</span><span class="brand-copy"><span class="brand-name">GILTECH Gfx Ent</span><span class="brand-subtitle">Print & Finance · v16.2</span></span></a><nav>' + nav + '</nav><div class="sidebar-bottom"><strong>Workshop</strong><br>Local workspace · v16.2</div></aside><div class="main-area"><header class="topbar"><button class="icon-button" data-action="sidebar" aria-label="Toggle sidebar">' + icons.menu + '</button><span class="user-pill">Admin · STF-04 · Gilbert</span><div class="topbar-spacer"></div><button class="button button-quiet quick-jump" data-action="quick-jump">' + icons.search + '<span>Quick Jump <span class="muted">(Ctrl+K)</span></span></button><span class="status-pill"><span class="status-dot"></span>LAN Offline</span><span class="countdown-pill">Backup <span id="backup-countdown">15:00</span></span><button class="theme-button" data-action="theme" aria-label="Toggle light or dark theme">' + (document.documentElement.classList.contains("dark") ? icons.sun : icons.moon) + '</button><button class="button" data-action="chat">' + icons.message + '<span>Chat</span></button><a class="button" href="sync.html">System</a><button class="button button-primary" data-action="new-order">' + icons.plus + '<span>New Order</span></button></header><main class="page-content">' + content + '</main><footer class="page-footer"><span>GILTECH Gfx Ent · Local-first ERP · v16.2</span><span id="footer-status">All changes saved locally</span></footer></div><button class="button floating-chat" data-action="chat">' + icons.message + '<span>Workshop Chat (1)</span></button><div class="toast-region" id="toast-region" aria-live="polite"></div><div id="overlay-root"></div></div>';
+    root.innerHTML = '<div class="app-shell"><aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark">G</span><span class="brand-copy"><span class="brand-name">GILTECH Gfx Ent</span><span class="brand-subtitle">Print & Finance · v16.2</span></span></a><nav id="primary-navigation" aria-label="Primary navigation">' + nav + '</nav><div class="sidebar-bottom"><strong>Workshop</strong><br>Local workspace · v16.2</div></aside><button class="sidebar-backdrop" data-action="sidebar-close" aria-label="Close navigation" tabindex="-1"></button><div class="main-area"><header class="topbar"><button class="icon-button" data-action="sidebar" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">' + icons.menu + '</button><span class="user-pill">Admin · STF-04 · Gilbert</span><div class="topbar-spacer"></div><button class="button button-quiet quick-jump" data-action="quick-jump">' + icons.search + '<span>Quick Jump <span class="muted">(Ctrl+K)</span></span></button><span class="status-pill"><span class="status-dot"></span>LAN Offline</span><span class="countdown-pill">Backup <span id="backup-countdown">15:00</span></span><button class="theme-button" data-action="theme" aria-label="Toggle light or dark theme">' + (document.documentElement.classList.contains("dark") ? icons.sun : icons.moon) + '</button><button class="button" data-action="chat">' + icons.message + '<span>Chat</span></button><a class="button" href="sync.html">System</a><button class="button button-primary" data-action="new-order">' + icons.plus + '<span>New Order</span></button></header><main class="page-content">' + content + '</main><footer class="page-footer"><span>GILTECH Gfx Ent · Local-first ERP · v16.2</span><span id="footer-status">All changes saved locally</span></footer></div><button class="button floating-chat" data-action="chat">' + icons.message + '<span>Workshop Chat (1)</span></button><div class="toast-region" id="toast-region" aria-live="polite"></div><div id="overlay-root"></div></div>';
   }
   renderShell();
   function toast(title, text, error) {
@@ -481,7 +481,22 @@
     var target = event.target.closest("[data-action]");
     if (!target) return;
     var action = target.dataset.action;
-    if (action === "sidebar") { document.documentElement.classList.toggle("collapsed"); localStorage.setItem("giltech.sidebar", document.documentElement.classList.contains("collapsed") ? "collapsed" : "expanded"); }
+    if (action === "sidebar") {
+      var mobileNavigation = window.matchMedia("(max-width: 760px)").matches;
+      if (mobileNavigation) {
+        var navigationOpen = document.documentElement.classList.toggle("mobile-nav-open");
+        target.setAttribute("aria-expanded", navigationOpen ? "true" : "false");
+      } else {
+        var collapsed = document.documentElement.classList.toggle("collapsed");
+        localStorage.setItem("giltech.sidebar", collapsed ? "collapsed" : "expanded");
+        target.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      }
+    }
+    if (action === "sidebar-close") {
+      document.documentElement.classList.remove("mobile-nav-open");
+      var navigationToggle = document.querySelector('[data-action="sidebar"]');
+      if (navigationToggle) navigationToggle.setAttribute("aria-expanded", "false");
+    }
     if (action === "theme") { document.documentElement.classList.toggle("dark"); localStorage.setItem("giltech.theme", document.documentElement.classList.contains("dark") ? "dark" : "light"); target.innerHTML = document.documentElement.classList.contains("dark") ? icons.sun : icons.moon; }
     if (action === "new-order") newOrderModal();
     if (action === "quick-jump") jumpToJobs();
@@ -714,10 +729,23 @@
   }
   document.addEventListener("keydown", function (event) {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); jumpToJobs(); }
-    if (event.key === "Escape") document.getElementById("overlay-root").innerHTML = "";
+    if (event.key === "Escape") {
+      document.getElementById("overlay-root").innerHTML = "";
+      document.documentElement.classList.remove("mobile-nav-open");
+      var navigationToggle = document.querySelector('[data-action="sidebar"]');
+      if (navigationToggle) navigationToggle.setAttribute("aria-expanded", "false");
+    }
   });
   document.documentElement.classList.toggle("dark", localStorage.getItem("giltech.theme") === "dark");
   document.documentElement.classList.toggle("collapsed", localStorage.getItem("giltech.sidebar") === "collapsed");
+  var sidebarToggle = document.querySelector('[data-action="sidebar"]');
+  if (sidebarToggle) {
+    var mobileNavigation = window.matchMedia("(max-width: 760px)").matches;
+    var navigationExpanded = mobileNavigation
+      ? document.documentElement.classList.contains("mobile-nav-open")
+      : !document.documentElement.classList.contains("collapsed");
+    sidebarToggle.setAttribute("aria-expanded", navigationExpanded ? "true" : "false");
+  }
   var themeButton = document.querySelector(".topbar [data-action=\"theme\"]");
   if (themeButton) themeButton.innerHTML = document.documentElement.classList.contains("dark") ? icons.sun : icons.moon;
   function updateBackup() {
