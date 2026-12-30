@@ -747,6 +747,10 @@
     var payrollTab = document.querySelector('[data-statement="payroll"]');
     if (payrollTab) payrollTab.click();
   }
+  if (page === "clients" && window.location.hash === "#debtors") {
+    var debtorsTab = document.querySelector('[data-client-tab="debtors"]');
+    if (debtorsTab) debtorsTab.click();
+  }
   if (document.getElementById("archive-year")) document.getElementById("archive-year").textContent = "2025";
   if (page === "jobs") renderJobs();
   if (sessionStorage.getItem("giltech.focusJobsSearch") === "1" && page === "jobs") { sessionStorage.removeItem("giltech.focusJobsSearch"); window.setTimeout(function () { var input = document.getElementById("jobs-search"); if (input) input.focus(); }, 80); }
