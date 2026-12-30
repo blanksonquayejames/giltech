@@ -8,17 +8,23 @@
 </head>
 <body data-page="clients">
   <div id="app-root">
-    <section class="page-heading"><div><h1>Clients</h1><p>Customer directory, relationship tiers, and account balances.</p></div></section>
-    <section class="panel">
-      <div class="panel-header"><span class="panel-title">Client directory</span><span class="muted">6 client accounts</span></div>
-      <div class="table-wrap"><table class="clients-table"><thead><tr><th>Client</th><th>Tier</th><th>Contact</th><th class="text-right">Orders</th><th class="text-right">Total paid</th><th class="text-right">Balance owing</th><th>Last visit</th></tr></thead><tbody>
-        <tr><td><strong>POSTERS GUYS</strong></td><td><span class="badge badge-blue">VIP</span></td><td>+233 24 555 0184</td><td class="table-numeric">18</td><td class="table-numeric money">GHS 12,480.00</td><td class="table-numeric money owing">GHS 950.00</td><td>20 Feb 2025</td></tr>
-        <tr><td><strong>KUMASI TECH HUB</strong></td><td><span class="badge badge-blue">VIP</span></td><td>+233 20 901 3321</td><td class="table-numeric">12</td><td class="table-numeric money">GHS 8,960.00</td><td class="table-numeric money">GHS 0.00</td><td>18 Feb 2025</td></tr>
-        <tr><td><strong>NANA AKUA</strong></td><td><span class="badge badge-green">Regular</span></td><td>+233 54 210 7643</td><td class="table-numeric">8</td><td class="table-numeric money">GHS 4,320.00</td><td class="table-numeric money owing">GHS 630.00</td><td>19 Feb 2025</td></tr>
-        <tr><td><strong>AMA SERWAA</strong></td><td><span class="badge badge-green">Regular</span></td><td>+233 27 440 8291</td><td class="table-numeric">6</td><td class="table-numeric money">GHS 2,880.00</td><td class="table-numeric money">GHS 0.00</td><td>17 Feb 2025</td></tr>
-        <tr><td><strong>ROYAL EVENTS</strong></td><td><span class="badge">Standard</span></td><td>+233 50 775 0920</td><td class="table-numeric">3</td><td class="table-numeric money">GHS 2,150.00</td><td class="table-numeric money">GHS 0.00</td><td>14 Feb 2025</td></tr>
-        <tr><td><strong>WALK-IN CUSTOMER</strong></td><td><span class="badge">Walk-in</span></td><td>—</td><td class="table-numeric">1</td><td class="table-numeric money">GHS 85.00</td><td class="table-numeric money">GHS 0.00</td><td>12 Feb 2025</td></tr>
-      </tbody></table></div>
+    <section class="page-heading"><div><h1>Clients & Customer Relationship Management</h1><p>Customer directory, debtors, account aging, and loyalty rewards.</p></div><div class="heading-actions"><button class="button button-primary" data-action="new-order">+ New Order</button></div></section>
+    <div class="tabs" role="tablist" aria-label="Client management">
+      <button class="tab-button active" data-client-tab="directory" role="tab" aria-selected="true">Master Clients Directory (CRM)</button>
+      <button class="tab-button" data-client-tab="debtors" role="tab" aria-selected="false">Debtors & Aging (2)</button>
+      <button class="tab-button" data-client-tab="loyalty" role="tab" aria-selected="false">Customer Loyalty & Rewards</button>
+    </div>
+    <section class="panel" data-client-panel="directory">
+      <div class="panel-header"><span class="panel-title">Master Clients Directory (CRM) <span class="muted" id="client-count">6 synced clients</span></span><div class="toolbar"><input id="clients-search" class="input search-input" type="search" placeholder="Search client name, phone, service"><button class="button button-small" data-action="new-order">+ New Order</button></div></div>
+      <div class="table-wrap"><table class="clients-table"><thead><tr><th>Client & Tier</th><th>Contact Details</th><th class="text-right">Orders</th><th class="text-right">Total Paid</th><th class="text-right">Balance Owing</th><th>Last Visit</th></tr></thead><tbody id="clients-table-body"></tbody></table></div>
+    </section>
+    <section class="panel" data-client-panel="debtors" hidden>
+      <div class="panel-header"><span class="panel-title">Debtors & Aging</span><span class="badge badge-amber">2 owing clients</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Client</th><th>Last Visit</th><th>Aging</th><th class="text-right">Balance Owing (GHS)</th><th>Action</th></tr></thead><tbody id="client-debtors-body"></tbody></table></div>
+    </section>
+    <section class="panel" data-client-panel="loyalty" hidden>
+      <div class="panel-header"><span class="panel-title">Customer Loyalty & Rewards</span><span class="muted">Points earned from recorded customer purchases</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Client</th><th>Tier</th><th class="text-right">Orders</th><th class="text-right">Lifetime Paid (GHS)</th><th class="text-right">Reward Points</th></tr></thead><tbody id="client-loyalty-body"></tbody></table></div>
     </section>
   </div>
 </body>

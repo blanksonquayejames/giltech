@@ -1,0 +1,33 @@
+.statement-panel { overflow: hidden; }
+.statement-tabs { overflow-x: auto; }
+.statement-layout { display: grid; grid-template-columns: minmax(270px, .62fr) minmax(0, 1.55fr); gap: 12px; padding: 12px; align-items: start; }
+.statement-controls { display: grid; gap: 10px; }
+.statement-card { padding: 12px; border: 1px solid var(--border); border-radius: 6px; }
+.statement-card h2 { margin: 0 0 10px; font-size: 11px; }
+.statement-card .field { margin-top: 8px; }
+.check-row { display: flex; align-items: flex-start; gap: 7px; margin: 8px 0; font-size: 10px; }
+.check-row input { margin-top: 2px; }
+.accrual { color: var(--amber); }
+.month-picker { display: flex; align-items: center; gap: 5px; padding: 7px 0; }
+.month-picker .input { flex: 1; }
+.payroll-checklist { display: grid; gap: 5px; max-height: 220px; overflow: auto; }
+.payroll-person { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 5px; }
+.payroll-person span { flex: 1; min-width: 0; }
+.payroll-person strong, .payroll-person small { display: block; }
+.payroll-person small { color: var(--muted); font-size: 9px; }
+.payroll-person .money { font-size: 10px; }
+.statement-report { min-width: 0; overflow: hidden; }
+.statement-body { padding: 12px 14px; }
+.statement-body table th:last-child, .statement-body table td:last-child { text-align: right; white-space: nowrap; }
+.statement-section { padding: 8px; background: var(--surface-subtle); color: var(--accent); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.statement-total td { background: var(--surface-subtle); font-weight: 700; }
+.statement-profit td { background: var(--green-bg); color: var(--green); font-weight: 750; }
+@media (max-width: 760px) {
+  .statement-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .sidebar, .topbar, .floating-chat, .heading-actions, .statement-controls, .statement-tabs, .page-footer { display: none !important; }
+  .main-area { margin: 0; }
+  .page-content { padding: 0; }
+  .statement-layout { display: block; padding: 0; }
+}

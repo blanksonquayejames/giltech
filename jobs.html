@@ -11,12 +11,13 @@
     <section class="page-heading"><div><h1>Jobs</h1><p>Manage production, quotes, and customer pickups.</p></div><div class="heading-actions"><button class="button button-primary" data-action="new-order">+ New Order</button></div></section>
     <section class="panel job-panel">
       <div class="tabs" role="tablist">
-        <button class="tab-button active" data-status="active" role="tab">Active Queue</button>
-        <button class="tab-button" data-status="completed" role="tab">Completed Works</button>
-        <button class="tab-button" data-status="quotes" role="tab">Proforma Quotes</button>
-        <button class="tab-button" data-status="picked" role="tab">Picked-Up Archives</button>
+        <button class="tab-button active" data-status="active" role="tab">Active Queue (4)</button>
+        <button class="tab-button" data-status="completed" role="tab">Completed Works (1)</button>
+        <button class="tab-button" data-status="quotes" role="tab">Proforma Quotes (1)</button>
+        <button class="tab-button" data-status="picked" role="tab">Picked-Up Archives (0)</button>
       </div>
-      <div class="job-toolbar"><div class="toolbar"><input id="jobs-search" class="input search-input" type="search" placeholder="Search jobs, client, service..." aria-label="Search jobs"><input id="jobs-month" class="input month-input" type="month" aria-label="Filter by month"></div><span class="muted">Select Finish when production is complete.</span></div>
+      <div class="job-toolbar"><div class="toolbar"><input id="jobs-search" class="input search-input" type="search" placeholder="Search client, phone, job..." aria-label="Search jobs"><select id="jobs-month" class="select month-input" aria-label="Filter by month"><option value="">All Months (6)</option><option value="2026-11">November 2026</option></select><button class="button button-small" data-action="jobs-csv">CSV</button></div><span class="muted">Select Finish when production is complete.</span></div>
+      <div class="deadline-board"><strong>Deadline Board:</strong><button class="button button-small deadline-filter active" data-deadline-filter="all">All Active (4)</button><button class="button button-small deadline-filter" data-deadline-filter="overdue">Overdue (4)</button><button class="button button-small deadline-filter" data-deadline-filter="today">Due Today (0)</button><button class="button button-small deadline-filter" data-deadline-filter="tomorrow">Due Tomorrow (0)</button></div>
       <div class="table-wrap"><table><thead><tr><th>Job / Date</th><th>Client / Service</th><th class="text-right">Qty</th><th class="text-right">Total</th><th>Status</th><th>Due</th><th>Action</th></tr></thead><tbody id="jobs-table-body"></tbody></table></div>
     </section>
   </div>

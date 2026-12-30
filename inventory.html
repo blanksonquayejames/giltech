@@ -14,24 +14,37 @@
       <article class="panel mini-kpi"><div class="kpi-label">Active Stock SKUs</div><div class="kpi-value number" id="inventory-sku-count">0</div><div class="kpi-detail">Tracked items</div></article>
       <article class="panel mini-kpi"><div class="kpi-label">Reorder Alerts</div><div class="kpi-value number" id="inventory-alert-count">0</div><div class="kpi-detail">At or below reorder point</div></article>
     </section>
+    <div class="tabs" role="tablist" aria-label="Workshop operations">
+      <button class="tab-button active" data-inventory-tab="stock" role="tab" aria-selected="true">Live Substrates & Garment Inventory (8)</button>
+      <button class="tab-button" data-inventory-tab="maintenance" role="tab" aria-selected="false">Machine Maintenance Tracker (4)</button>
+    </div>
+    <div data-inventory-panel="stock">
     <section class="two-column inventory-layout">
       <article class="panel">
         <div class="panel-header"><span class="panel-title">Add stock item</span></div>
         <div class="panel-body"><form id="stock-form">
           <div class="form-grid">
-            <div class="field field-wide"><label for="stock-name">Item name</label><input id="stock-name" class="input" name="name" required placeholder="e.g. A3 Gloss Paper"></div>
-            <div class="field"><label for="stock-category">Category</label><select id="stock-category" class="select" name="category"><option>Paper</option><option>Garments</option><option>Embroidery</option><option>Ink & Toner</option><option>Signage</option><option>Other</option></select></div>
-            <div class="field"><label for="stock-qty">Quantity</label><input id="stock-qty" class="input numeric" name="quantity" type="number" min="0" step="1" value="0" required></div>
-            <div class="field"><label for="stock-cost">Unit cost (GHS)</label><input id="stock-cost" class="input numeric" name="unitCost" type="number" min="0" step=".01" required></div>
-            <div class="field"><label for="stock-reorder">Reorder at</label><input id="stock-reorder" class="input numeric" name="reorderAt" type="number" min="0" step="1" value="5" required></div>
+            <div class="field"><label for="stock-code">SKU / Code</label><input id="stock-code" class="input" name="code" placeholder="e.g. GAR-TSH-XL"></div>
+            <div class="field"><label for="stock-category">Category</label><select id="stock-category" class="select" name="category"><option>Substrates & Vinyl</option><option>Embroidery Consumables</option><option>Garments</option><option>Ink & Toner</option><option>Paper</option><option>Embroidery</option><option>Signage</option><option>Sublimation</option><option>Other</option></select></div>
+            <div class="field field-wide"><label for="stock-name">Item name *</label><input id="stock-name" class="input" name="name" required placeholder="e.g. Blank Round-Neck T-Shirts (White)"></div>
+            <div class="field"><label for="stock-qty">Qty on hand *</label><input id="stock-qty" class="input numeric" name="quantity" type="number" min="0" step="1" value="0" required></div>
+            <div class="field"><label for="stock-unit">Unit</label><select id="stock-unit" class="select" name="unit"><option>Piece</option><option>Roll</option><option>Sheet</option><option>Ream</option><option>Cone</option><option>Litre</option><option>Box</option></select></div>
+            <div class="field"><label for="stock-reorder">Reorder alert</label><input id="stock-reorder" class="input numeric" name="reorderAt" type="number" min="0" step="1" value="5" required></div>
+            <div class="field"><label for="stock-cost">Unit cost (GHS) *</label><input id="stock-cost" class="input numeric" name="unitCost" type="number" min="0" step=".01" required></div>
+            <div class="field field-wide"><label for="stock-supplier">Supplier</label><input id="stock-supplier" class="input" name="supplier" placeholder="Supplier name"></div>
           </div>
           <div class="form-actions"><button class="button button-primary" type="submit">Add to inventory</button></div>
         </form></div>
       </article>
       <article class="panel">
-        <div class="panel-header"><span class="panel-title">Stock ledger</span><span class="muted">Adjust quantities inline</span></div>
-        <div class="table-wrap"><table><thead><tr><th>Item</th><th>Category</th><th class="text-right">On hand</th><th class="text-right">Unit cost</th><th>Level</th><th>Adjust</th></tr></thead><tbody id="inventory-table-body"></tbody></table></div>
+        <div class="panel-header"><span class="panel-title">Live Workshop Stock Ledger</span><div class="toolbar"><input id="inventory-search" class="input search-input" type="search" placeholder="Search stock..." aria-label="Search stock"><select id="inventory-category-filter" class="select"><option value="">All Categories</option><option>Substrates & Vinyl</option><option>Embroidery Consumables</option><option>Garments</option><option>Ink & Toner</option><option>Paper</option><option>Embroidery</option><option>Signage</option><option>Sublimation</option><option>Other</option></select><button class="button button-small" data-action="inventory-csv">CSV</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>SKU & Item</th><th>Category</th><th class="text-right">Qty on Hand</th><th class="text-right">Unit Cost</th><th class="text-right">Value (GHS)</th><th>Actions</th></tr></thead><tbody id="inventory-table-body"></tbody></table></div>
       </article>
+    </section>
+    </div>
+    <section class="panel" data-inventory-panel="maintenance" hidden>
+      <div class="panel-header"><span class="panel-title">Machine Maintenance Tracker</span><span class="badge badge-amber">4 machines due / scheduled</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Machine</th><th>Last Service</th><th>Next Service</th><th>Status</th><th>Action</th></tr></thead><tbody id="maintenance-table-body"></tbody></table></div>
     </section>
   </div>
 </body>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff & Payroll · GILTECH Gfx Ent</title>
+  <link rel="stylesheet" href="global.css"><link rel="stylesheet" href="staff.css">
+  <script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body data-page="staff">
+  <div id="app-root">
+    <section class="page-heading">
+      <div><h1>Staff Directory, SSNIT Payroll & Appraisals</h1><p>Manage employee bio-data, statutory IDs, salary profiles, and pay records.</p></div>
+      <div class="heading-actions"><button class="button button-primary" data-action="staff-blank">Quick Blank Bio-Data Form (A4)</button></div>
+    </section>
+    <section class="two-column staff-layout">
+      <article class="panel staff-form-panel">
+        <div class="panel-header"><span class="panel-title">Comprehensive Employee Bio-Data, Scanned IDs & Salary Form</span><button class="button button-small" type="reset" form="staff-form">Reset Form</button></div>
+        <div class="panel-body">
+          <form id="staff-form">
+            <input type="hidden" name="id">
+            <fieldset class="staff-section">
+              <legend>A. Personal Particulars & Passport-Size Picture</legend>
+              <div class="form-grid">
+                <div class="field"><label for="staff-title">Title</label><select class="select" id="staff-title" name="title"><option>Mr.</option><option>Mrs.</option><option>Miss</option><option>Dr.</option></select></div>
+                <div class="field"><label for="staff-surname">Surname *</label><input class="input" id="staff-surname" name="surname" required></div>
+                <div class="field"><label for="staff-first-name">First name *</label><input class="input" id="staff-first-name" name="firstName" required></div>
+                <div class="field"><label for="staff-other-names">Other name(s)</label><input class="input" id="staff-other-names" name="otherNames"></div>
+                <div class="field"><label for="staff-gender">Gender</label><select class="select" id="staff-gender" name="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+                <div class="field"><label for="staff-birth-date">Date of Birth</label><input class="input" id="staff-birth-date" name="birthDate" type="date"></div>
+                <div class="field"><label for="staff-marital">Marital Status</label><select class="select" id="staff-marital" name="maritalStatus"><option>Single</option><option>Married</option><option>Other</option></select></div>
+                <div class="field"><label for="staff-phone">Phone</label><input class="input" id="staff-phone" name="phone" placeholder="024-XXX-XXXX"></div>
+                <div class="field field-wide"><label for="staff-address">Digital / Residential Address</label><input class="input" id="staff-address" name="address"></div>
+                <div class="field"><label for="staff-emergency">Emergency Next-of-Kin & Phone</label><input class="input" id="staff-emergency" name="emergency"></div>
+                <div class="field"><label for="staff-guarantor">Guarantor Name & Phone</label><input class="input" id="staff-guarantor" name="guarantor"></div>
+                <div class="field field-wide"><label for="staff-photo">Passport-size picture</label><input class="input" id="staff-photo" name="photo" type="file" accept="image/*"></div>
+              </div>
+            </fieldset>
+            <fieldset class="staff-section">
+              <legend>B. Employment Details & Statutory IDs</legend>
+              <div class="form-grid">
+                <div class="field"><label for="staff-designation">Designation / Job Title *</label><input class="input" id="staff-designation" name="designation" required></div>
+                <div class="field"><label for="staff-grade">Grade</label><input class="input" id="staff-grade" name="grade" placeholder="Grade B1 / Step 1"></div>
+                <div class="field"><label for="staff-probation">Employment status</label><select class="select" id="staff-probation" name="employmentStatus"><option>Confirmed</option><option>On 3-Month Probation</option><option>Contract</option></select></div>
+                <div class="field"><label for="staff-appointment-date">Appointment date</label><input class="input" id="staff-appointment-date" name="appointmentDate" type="date"></div>
+                <div class="field"><label for="staff-ghana-card">Ghana Card (GHA-XXXXXXXXX-X)</label><input class="input" id="staff-ghana-card" name="ghanaCard"></div>
+                <div class="field"><label for="staff-ssnit">SSNIT No. (C0XXXXXXXXXXXX)</label><input class="input" id="staff-ssnit" name="ssnit"></div>
+                <div class="field"><label for="staff-nhis">NHIS Card No.</label><input class="input" id="staff-nhis" name="nhis"></div>
+                <div class="field"><label for="staff-gratin">GRA TIN No.</label><input class="input" id="staff-gratin" name="gratin"></div>
+                <div class="field"><label for="staff-voter">Voter / Driver License</label><input class="input" id="staff-voter" name="voterLicense"></div>
+                <div class="field field-wide"><label>Scanned statutory IDs</label><div class="toolbar"><label class="button button-small">Ghana Card Scan <input name="ghanaCardScan" type="file" hidden></label><label class="button button-small">NHIS Card Scan <input name="nhisScan" type="file" hidden></label><label class="button button-small">Other Legal ID <input name="otherIdScan" type="file" hidden></label></div></div>
+              </div>
+            </fieldset>
+            <fieldset class="staff-section">
+              <legend>C. Salary Mode of Payment (Bank or Mobile Money)</legend>
+              <div class="form-grid">
+                <div class="field"><label for="staff-pay-mode">Payment mode</label><select class="select" id="staff-pay-mode" name="payMode"><option>Mobile Money</option><option>Bank Account</option><option>Cash</option></select></div>
+                <div class="field"><label for="staff-provider">Mobile money provider</label><select class="select" id="staff-provider" name="mobileProvider"><option>MTN MoMo</option><option>Telecel Cash</option><option>AT Money</option></select></div>
+                <div class="field"><label for="staff-mobile">MoMo number</label><input class="input" id="staff-mobile" name="mobileNumber"></div>
+                <div class="field"><label for="staff-registered-name">Registered name</label><input class="input" id="staff-registered-name" name="registeredName"></div>
+                <div class="field"><label for="staff-bank-name">Bank name</label><input class="input" id="staff-bank-name" name="bankName"></div>
+                <div class="field"><label for="staff-bank-account">Bank account number</label><input class="input" id="staff-bank-account" name="bankAccount"></div>
+              </div>
+            </fieldset>
+            <fieldset class="staff-section">
+              <legend>D. Monthly Salary Profile (GHS)</legend>
+              <div class="form-grid salary-fields">
+                <div class="field"><label for="staff-basic">Basic (GHS)</label><input class="input" id="staff-basic" name="basic" type="number" min="0" step=".01" value="0"></div>
+                <div class="field"><label for="staff-commission">Comm./OT</label><input class="input" id="staff-commission" name="commission" type="number" min="0" step=".01" value="0"></div>
+                <div class="field"><label for="staff-allowance">Allowance</label><input class="input" id="staff-allowance" name="allowance" type="number" min="0" step=".01" value="0"></div>
+                <div class="field"><label for="staff-paye">PAYE Tax</label><input class="input" id="staff-paye" name="paye" type="number" min="0" step=".01" value="0"></div>
+                <div class="field"><label for="staff-other-deductions">Other Ded.</label><input class="input" id="staff-other-deductions" name="otherDeductions" type="number" min="0" step=".01" value="0"></div>
+              </div>
+            </fieldset>
+            <div class="form-actions"><button class="button button-primary" type="submit">Save Employee Bio-Data, Scans & Payroll Profile</button></div>
+          </form>
+        </div>
+      </article>
+      <article class="panel staff-directory">
+        <div class="panel-header"><span class="panel-title">Employee Bio-Data Directory, Scanned Dossiers & Payroll Schedule</span><div class="toolbar"><input id="staff-search" class="input search-input" type="search" placeholder="Search staff..." aria-label="Search staff"><button class="button button-small" data-action="staff-csv">CSV</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Photo & Bio-Data</th><th>Statutory IDs</th><th class="text-right">Basic</th><th class="text-right">SSNIT (5.5% / 13%)</th><th class="text-right">Net Pay</th><th>Dossier & Payslip</th></tr></thead><tbody id="staff-table-body"></tbody></table></div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>

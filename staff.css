@@ -1,0 +1,21 @@
+.staff-layout { grid-template-columns: minmax(320px, .82fr) minmax(0, 1.18fr); align-items: start; }
+.staff-form-panel, .staff-directory { overflow: hidden; }
+.staff-form-panel .panel-body { padding: 12px; }
+.staff-section { min-width: 0; padding: 12px; margin: 0 0 10px; border: 1px solid var(--border); border-radius: 6px; }
+.staff-section legend { padding: 0 5px; color: var(--accent); font-size: 10px; font-weight: 650; }
+.staff-section .form-grid { gap: 9px; }
+.salary-fields { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.staff-directory table { min-width: 650px; }
+.staff-directory td:first-child { min-width: 130px; }
+.staff-directory td:nth-child(2) { min-width: 110px; }
+.staff-actions { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+@media (max-width: 760px) {
+  .staff-layout { grid-template-columns: minmax(0, 1fr); }
+  .salary-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  .sidebar, .topbar, .floating-chat, .staff-directory, .page-footer, .page-heading .heading-actions { display: none !important; }
+  .main-area { margin: 0; }
+  .page-content { padding: 0; }
+  .staff-layout { display: block; }
+}

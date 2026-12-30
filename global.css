@@ -19,7 +19,6 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
-
 html.dark {
   color-scheme: dark;
   --canvas: #09090b;
@@ -189,3 +188,4 @@ td strong { font-weight: 620; }
   .action-grid { grid-template-columns: 1fr; }
   .status-pill { font-size: 0; width: 26px; justify-content: center; }
 }
+

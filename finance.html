@@ -8,10 +8,23 @@
 </head>
 <body data-page="finance">
   <div id="app-root">
-    <section class="page-heading"><div><h1>Finance</h1><p>Counter income and operating expense records.</p></div><div class="heading-actions"><button class="button" data-action="shop-expense">+ Shop Expense</button><button class="button button-primary" data-action="counter-sale">+ Counter Sale</button></div></section>
-    <section class="panel income-panel">
-      <div class="panel-header"><span class="panel-title">Active Counter Income</span><span class="badge badge-green">Today · 20 Feb 2025</span></div>
+    <section class="page-heading"><div><h1>Counter Other Income & Shop Finance</h1><p>Counter income, shop and bank expenses, and office cash handovers.</p></div><div class="heading-actions"><button class="button" data-action="shop-expense">+ Shop Expense</button><button class="button button-primary" data-action="counter-sale">+ Counter Sale</button></div></section>
+    <div class="tabs" role="tablist" aria-label="Finance sections">
+      <button class="tab-button active" data-finance-tab="income" role="tab" aria-selected="true">Counter Other Income</button>
+      <button class="tab-button" data-finance-tab="expenses" role="tab" aria-selected="false">Shop & Bank Expenses</button>
+      <button class="tab-button" data-finance-tab="audit" role="tab" aria-selected="false">Cash Taken & Variance Audit</button>
+    </div>
+    <section class="panel income-panel" data-finance-panel="income">
+      <div class="panel-header"><span class="panel-title">Active Counter Income</span><span class="badge badge-green">November 2026 · 2 records</span></div>
       <div class="table-wrap"><table><thead><tr><th>Reference / Date</th><th>Description</th><th>Category</th><th>Method</th><th class="text-right">Amount</th></tr></thead><tbody id="income-table-body"></tbody><tfoot><tr><td colspan="4" class="total-label">Total counter income</td><td class="table-numeric money total-value" id="income-total">GHS 305.00</td></tr></tfoot></table></div>
+    </section>
+    <section class="panel income-panel" data-finance-panel="expenses" hidden>
+      <div class="panel-header"><span class="panel-title">Shop & Bank Expenses</span><button class="button button-small" data-action="shop-expense">+ Record Expense</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Reference / Date</th><th>Description</th><th>Category</th><th>Payment Method</th><th class="text-right">Amount</th></tr></thead><tbody id="expenses-table-body"></tbody><tfoot><tr><td colspan="4" class="total-label">Total expenses</td><td class="table-numeric money total-value" id="expenses-total">GHS 0.00</td></tr></tfoot></table></div>
+    </section>
+    <section class="panel income-panel" data-finance-panel="audit" hidden>
+      <div class="panel-header"><span class="panel-title">Cash Taken & Variance Audit</span><div class="toolbar"><button class="button button-small" data-action="record-cash-taken">+ Record Money Taken</button><button class="button button-small" data-action="cash-ledger">Open Ledger</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Handover Note</th><th class="text-right">Amount (GHS)</th></tr></thead><tbody id="finance-cash-audit-body"></tbody><tfoot><tr><td colspan="2" class="total-label">Total money taken</td><td class="table-numeric money total-value" id="finance-cash-audit-total">GHS 0.00</td></tr></tfoot></table></div>
     </section>
   </div>
 </body>

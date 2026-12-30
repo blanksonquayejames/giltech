@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Statements · GILTECH Gfx Ent</title>
+  <link rel="stylesheet" href="global.css"><link rel="stylesheet" href="statements.css">
+  <script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body data-page="statements">
+  <div id="app-root">
+    <section class="page-heading">
+      <div><h1>GILTECH Gfx Ent — 7 Commercial Printing Financial & Payroll Statements</h1><p>Live HR salaries, overtime, allowances, SSNIT (5.5% / 13%), PAYE & casual wages integrated automatically.</p></div>
+      <div class="heading-actions"><button class="button button-primary" data-action="print-statement">Print Active Statement (A4)</button></div>
+    </section>
+    <section class="panel statement-panel">
+      <div class="tabs statement-tabs" role="tablist" aria-label="Financial statements">
+        <button class="tab-button statement-tab active" data-statement="income" role="tab" aria-selected="true">1. Income Statement</button>
+        <button class="tab-button statement-tab" data-statement="balance" role="tab" aria-selected="false">2. Balance Sheet</button>
+        <button class="tab-button statement-tab" data-statement="cashflow" role="tab" aria-selected="false">3. Cash Flow</button>
+        <button class="tab-button statement-tab" data-statement="retained" role="tab" aria-selected="false">4. Retained Earnings</button>
+        <button class="tab-button statement-tab" data-statement="cogm" role="tab" aria-selected="false">5. Schedule of COGM</button>
+        <button class="tab-button statement-tab" data-statement="jobcost" role="tab" aria-selected="false">6. Job Cost Sheets</button>
+        <button class="tab-button statement-tab" data-statement="payroll" role="tab" aria-selected="false">7. Payroll & Wages Schedule</button>
+      </div>
+      <div class="statement-layout">
+        <aside class="statement-controls">
+          <section class="statement-card">
+            <h2>Employee Salary Payment Checklist</h2>
+            <label class="check-row"><input id="include-payroll" type="checkbox" checked> Integrate Employee Salaries & 13% SSNIT</label>
+            <label class="check-row"><input id="track-paid-staff" type="checkbox" checked> Track Paid Staff by Month (Checkbox Mode)</label>
+            <div class="month-picker"><button class="button button-small" data-action="payroll-prev" aria-label="Previous month">‹</button><input id="payroll-month" class="input" type="month" value="2026-12"><button class="button button-small" data-action="payroll-next" aria-label="Next month">›</button></div>
+            <div id="payroll-checklist" class="payroll-checklist"></div>
+            <div class="toolbar"><button class="button button-small button-primary" data-action="payroll-all-paid">All Paid</button><button class="button button-small" data-action="payroll-clear">Clear</button></div>
+            <p class="muted" id="payroll-period-summary"></p>
+            <label class="check-row accrual"><input id="accrue-unpaid" type="checkbox"> Accrue Unpaid Staff for this month</label>
+            <div class="field"><label for="extra-wages">Extra Casual / Contract Wages</label><input id="extra-wages" class="input" data-accounting="extraWages" type="number" min="0" step=".01" value="0"></div>
+            <div class="field"><label for="staff-welfare">Staff Welfare & Bonuses</label><input id="staff-welfare" class="input" data-accounting="staffWelfare" type="number" min="0" step=".01" value="0"></div>
+            <label class="check-row"><input id="ssnit-remitted" type="checkbox"> SSNIT (18.5%) & PAYE Remitted</label>
+          </section>
+          <section class="statement-card">
+            <h2>Editable Accounting Parameters (GHS)</h2>
+            <div class="field"><label for="opening-cash">Opening Cash Reserve</label><input id="opening-cash" class="input" data-accounting="openingCash" type="number" value="8500" step=".01"></div>
+            <div class="field"><label for="opening-bank">Opening Bank Balance</label><input id="opening-bank" class="input" data-accounting="openingBank" type="number" value="0" step=".01"></div>
+            <label class="check-row"><input id="auto-stock-value" type="checkbox" checked> Auto-Sync Live Stock Value</label>
+            <div class="field"><label for="manual-inventory">Manual Inventory Override</label><input id="manual-inventory" class="input" data-accounting="inventory" type="number" value="6400" step=".01"></div>
+            <div class="field"><label for="machinery-gross">Machinery (Gross)</label><input id="machinery-gross" class="input" data-accounting="machinery" type="number" value="95000" step=".01"></div>
+            <div class="field"><label for="accum-depreciation">Accum. Depreciation</label><input id="accum-depreciation" class="input" data-accounting="depreciation" type="number" value="14500" step=".01"></div>
+            <div class="field"><label for="supplier-payables">Supplier Payables</label><input id="supplier-payables" class="input" data-accounting="payables" type="number" value="2200" step=".01"></div>
+            <div class="field"><label for="equipment-loans">Equipment Loans</label><input id="equipment-loans" class="input" data-accounting="loans" type="number" value="12000" step=".01"></div>
+            <div class="field"><label for="factory-overhead">Factory Depr. Overhead</label><input id="factory-overhead" class="input" data-accounting="overhead" type="number" value="950" step=".01"></div>
+            <div class="field"><label for="owner-drawings">Owner Drawings</label><input id="owner-drawings" class="input" data-accounting="drawings" type="number" value="1500" step=".01"></div>
+            <div class="field"><label for="closed-period">Lock Closed Accounting Period (On or Before Date)</label><input id="closed-period" class="input" data-accounting="closedPeriod" type="date"></div>
+          </section>
+        </aside>
+        <article class="panel statement-report">
+          <div class="panel-header"><span class="panel-title" id="statement-title">Income Statement</span><span class="muted">Amount (GHS)</span></div>
+          <div id="statement-body" class="statement-body"></div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

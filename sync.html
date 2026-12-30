@@ -8,26 +8,52 @@
 </head>
 <body data-page="sync">
   <div id="app-root">
-    <section class="page-heading"><div><h1>Sync & Storage</h1><p>Local database health, workstation sync, and archives.</p></div></section>
+    <section class="page-heading"><div><h1>System, Backup & Sync</h1><p>Multi-PC network sync status, shared workshop resources, safety backups, and database health.</p></div></section>
     <section class="sync-grid">
       <article class="panel sync-panel">
         <div class="panel-header"><span class="panel-title">Multi-PC LAN Sync Hub</span><span class="badge badge-amber">Offline</span></div>
         <div class="panel-body">
-          <div class="sync-status"><span class="sync-indicator"></span><div><strong>Offline / Local</strong><div class="muted">Revision #0 · This device</div></div></div>
-          <div class="field"><label for="sync-role">Workstation role</label><select id="sync-role" class="select"><option>Standalone</option><option>Server</option><option>Client</option></select></div>
-          <div class="sync-info"><span>Connection</span><strong>LAN unavailable</strong></div>
-          <div class="sync-info"><span>Last sync</span><strong>Not connected</strong></div>
-          <p class="muted">Offline mode keeps changes in this browser. LAN replication is not connected.</p>
-          <button class="button" data-action="backup-now">Export local backup</button>
+          <div class="sync-status"><span class="sync-indicator"></span><div><strong id="sync-status-text">Host server not reachable at http://127.0.0.1:48621.</strong><div class="muted">Revision #0 · Last updated by this device · Last check: <span id="sync-last-check">—</span></div></div></div>
+          <div class="field"><label for="sync-role">Select Role for This Computer</label><select id="sync-role" class="select"><option>Standalone</option><option>Host PC (Main Office Server — Stores Master Data & Shared Files)</option><option>Client PC</option></select></div>
+          <button class="button button-primary" data-action="sync-now">Sync Now / Check Connection</button>
+          <div class="sync-info"><span>Computer network role</span><strong id="sync-role-summary">Standalone</strong></div>
+          <p class="muted">This browser-only build stores data locally. Network replication needs the installed desktop host service and is not active here.</p>
+          <div class="network-address"><strong>This host PC's network address</strong><p class="muted">Launch the installed desktop app on the host PC to detect its LAN address. Client computers can connect using the host IP and port 48621.</p><p class="muted">When two records are changed at the same time, keep a backup and reconcile conflicting edits before continuing.</p></div>
         </div>
       </article>
       <article class="panel sync-panel">
-        <div class="panel-header"><span class="panel-title">Disk Media Storage & Database Health</span><span class="badge badge-green">Healthy</span></div>
+        <div class="panel-header"><span class="panel-title">Shared Workshop Resources & Artwork Folder</span><span class="badge" id="shared-resource-count">0 files</span></div>
         <div class="panel-body">
-          <div class="storage-metrics"><div><span class="metric-value number">20.2 KB</span><span class="metric-label">Vault size</span></div><div><span class="metric-value number">0 Files</span><span class="metric-label">Media Assets</span></div></div>
-          <div class="storage-usage"><div class="usage-head"><span>Local browser storage</span><span>Operational</span></div><div class="usage-track"><span></span></div></div>
-          <div class="archive-box"><div><strong>2025 archive</strong><div class="muted">Export local accounting records</div></div><button class="button" data-action="archive-split">Archive · <span id="archive-year">2025</span> <span aria-hidden="true">⌄</span></button></div>
-          <p class="muted storage-note">Data is stored in this browser's local storage. Export a backup before clearing site data.</p>
+          <p class="muted">Add file references for client logos, embroidery files, CorelDRAW artwork, PDFs & templates. This browser-only build does not distribute file contents over the network.</p>
+          <div class="sync-info"><span>Host Path</span><strong>Shared_Resources\</strong></div>
+          <label class="button button-primary">Add File Reference(s) <input id="shared-resource-input" type="file" multiple hidden></label>
+          <button class="button" data-action="shared-refresh">Refresh</button>
+          <div class="field"><label for="shared-search">Search shared artwork, DST, PDFs, templates</label><input id="shared-search" class="input" type="search"></div>
+          <div id="shared-resources-list" class="shared-resources-list"></div>
+        </div>
+      </article>
+      <article class="panel sync-panel">
+        <div class="panel-header"><span class="panel-title">Off-PC Backup Mirror & Weekly Safety Snapshots</span><span class="badge badge-amber">Manual download in browser</span></div>
+        <div class="panel-body">
+          <p class="muted">Browser storage cannot write directly to Google Drive, OneDrive, or a USB folder. Export a backup and move it to your chosen off-PC location.</p>
+          <div class="sync-info"><span>Primary data</span><strong>This browser's local storage</strong></div>
+          <div class="sync-info"><span>Primary overwriting backup (desktop app)</span><strong>C:\Program Files\GILTECH Gfx Ent\GILTECH_Master_Backup.json</strong></div>
+          <div class="field"><label for="backup-mirror-path">Secondary off-PC mirror folder (reminder only)</label><input id="backup-mirror-path" class="input" placeholder="e.g. OneDrive\\GILTECH_Backups"></div>
+          <label class="check-row"><input id="weekly-snapshots" type="checkbox" checked> Enable weekly safety snapshot reminders (keep 8 weeks)</label>
+          <button class="button button-primary" data-action="backup-now">Download Backup JSON</button>
+          <button class="button" data-action="backup-settings-save">Save Backup Preferences</button>
+          <div class="backup-lists"><h3>Rolling 7-Day Daily Snapshots (0)</h3><div class="muted">Daily snapshots are not scheduled in this browser-only build.</div><h3>Weekly Safety Snapshots on Host (0)</h3><div class="muted">Download backups manually and store copies outside this device.</div><h3>Recent Local Backup Downloads</h3><div id="backup-history-list" class="muted">No backups downloaded yet.</div></div>
+        </div>
+      </article>
+      <article class="panel sync-panel">
+        <div class="panel-header"><span class="panel-title">Disk Media Storage & Database Health</span><span class="badge badge-green">Local</span></div>
+        <div class="panel-body">
+          <div class="storage-metrics"><div><span class="metric-value number" id="storage-vault-size">—</span><span class="metric-label">Local storage estimate</span></div><div><span class="metric-value number" id="storage-file-count">0 Files</span><span class="metric-label">Shared file metadata</span></div></div>
+          <div class="storage-usage"><div class="usage-head"><span>Browser storage estimate</span><span id="storage-usage-label">Local only</span></div><div class="usage-track"><span id="storage-usage-bar"></span></div></div>
+          <div class="sync-info"><span>Embedded base64 images</span><strong id="embedded-image-count">0</strong></div>
+          <button class="button" data-action="media-index-export">Export Media Index / Offload Photos & Scans</button>
+          <div class="archive-box"><div><strong>Yearly archive splitter</strong><div class="muted">Export local accounting records by selected year.</div></div><div class="toolbar"><input id="archive-year-input" class="input" type="number" value="2025" min="2000" max="2099"><button class="button" data-action="archive-split">Export Year Archive</button></div></div>
+          <p class="muted storage-note">Data and file metadata are stored in this browser. Export a backup before clearing site data.</p>
         </div>
       </article>
     </section>

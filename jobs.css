@@ -2,6 +2,9 @@
 .job-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 13px; }
 .month-input { width: 150px; }
 .job-panel .table-wrap { min-height: 180px; }
+.deadline-board { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 13px; border-top: 1px solid var(--border); }
+.deadline-board strong { margin-right: 4px; color: var(--accent); font-size: 10px; text-transform: uppercase; }
+.deadline-filter.active { color: var(--accent); border-color: var(--accent); }
 .job-panel td:first-child { min-width: 138px; }
 .job-panel td:nth-child(2) { min-width: 160px; }
 .job-panel td .muted { margin-top: 2px; font-size: 10px; }
