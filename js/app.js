@@ -61,6 +61,7 @@
     signOutLink.className = "system-menu-item";
     signOutLink.setAttribute("role", "menuitem");
     signOutLink.href = "signin.html";
+    signOutLink.dataset.action = "demo-signout";
     signOutLink.innerHTML = '<span class="system-menu-icon"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg></span><span><strong>Sign out</strong><small>Return to the sign-in screen</small></span>';
     systemDropdown.appendChild(signOutLink);
   }
@@ -515,6 +516,7 @@
       systemDropdown.hidden = isOpen;
       if (!isOpen) systemDropdown.querySelector('[role="menuitem"]').focus();
     }
+    if (action === "demo-signout") localStorage.removeItem("giltech.demoUser");
     if (action === "sidebar") {
       var mobileNavigation = window.matchMedia("(max-width: 760px)").matches;
       if (mobileNavigation) {

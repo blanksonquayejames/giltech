@@ -26,7 +26,17 @@
         form.elements.confirmPassword.focus();
         return;
       }
+      localStorage.setItem("giltech.demoUser", JSON.stringify({
+        name: form.elements.name.value.trim(),
+        email: form.elements.email.value.trim()
+      }));
+      window.location.href = "dashboard.html";
+      return;
     }
-    feedback.textContent = "This is a design preview. Secure authentication will be connected in the next step.";
+    localStorage.setItem("giltech.demoUser", JSON.stringify({
+      name: form.elements.email.value.trim().split("@")[0],
+      email: form.elements.email.value.trim()
+    }));
+    window.location.href = "dashboard.html";
   });
 })();
