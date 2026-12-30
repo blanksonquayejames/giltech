@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Workspace setup · GILTECH Gfx Ent</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <script src="../js/auth.js" defer></script>
+</head>
+<body data-auth-page="signup">
+  <main class="auth-layout">
+    <section class="auth-card auth-card-signup" aria-labelledby="auth-title">
+      <a class="auth-brand" href="signin.html" aria-label="GILTECH Gfx Ent sign in">
+        <span class="auth-brand-mark">G</span>
+        <span class="auth-brand-copy"><strong>GILTECH</strong><small>Gfx Ent · Workshop</small></span>
+      </a>
+      <div class="auth-heading">
+        <span class="auth-eyebrow">INITIAL WORKSPACE SETUP</span>
+        <h1 id="auth-title">Create your Admin account</h1>
+        <p>Set up the first account for your workshop. An Admin can add staff accounts later.</p>
+      </div>
+      <form class="auth-form" novalidate>
+        <div class="field">
+          <label for="signup-name">Full name</label>
+          <input class="input" id="signup-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="signup-email">Email address</label>
+          <input class="input" id="signup-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+        </div>
+        <div class="field">
+          <label for="signup-password">Password</label>
+          <div class="password-field">
+            <input class="input" id="signup-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="Create a strong password">
+            <button class="password-toggle" type="button" data-password-toggle="signup-password" aria-label="Show password">Show</button>
+          </div>
+          <span class="field-hint">Use at least 12 characters.</span>
+        </div>
+        <div class="field">
+          <label for="signup-confirm">Confirm password</label>
+          <input class="input" id="signup-confirm" name="confirmPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="Enter your password again">
+        </div>
+        <button class="button button-primary auth-submit" type="submit">Create Admin account</button>
+        <p class="auth-feedback" role="status" aria-live="polite"></p>
+      </form>
+      <p class="auth-security-note">Initial setup only. After the first Admin account is created, new accounts must be added by an Admin.</p>
+      <footer class="auth-footer"><span class="auth-status-dot"></span>Local workshop access <span class="auth-footer-separator">·</span> <a href="signin.html">Back to sign in</a></footer>
+    </section>
+  </main>
+</body>
+</html>

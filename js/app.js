@@ -21,6 +21,10 @@
     moon: '<svg viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>',
     menu: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
     close: '<svg viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg>',
+    system: '<svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.9Z"/></svg>',
+    backup: '<svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>',
+    sale: '<svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h3m5 0h.01"/></svg>',
+    chevron: '<svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>',
     message: '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>'
   };
   function get(key, fallback) {
@@ -45,9 +49,21 @@
         return '<a class="nav-link ' + (page === item[0] ? "active" : "") + '" href="' + item[0] + '.html" aria-label="' + item[1] + '">' + icons[item[2]] + '<span class="nav-text">' + item[1] + "</span>" + (item[0] === "jobs" ? '<span class="nav-badge">4</span>' : "") + "</a>";
       }).join("") + "</div>";
     }).join("");
-    root.innerHTML = '<div class="app-shell"><aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark">G</span><span class="brand-copy"><span class="brand-name">GILTECH Gfx Ent</span><span class="brand-subtitle">Print & Finance · v16.2</span></span></a><nav id="primary-navigation" aria-label="Primary navigation">' + nav + '</nav><div class="sidebar-bottom"><strong>Workshop</strong><br>Local workspace · v16.2</div></aside><button class="sidebar-backdrop" data-action="sidebar-close" aria-label="Close navigation" tabindex="-1"></button><div class="main-area"><header class="topbar"><button class="icon-button" data-action="sidebar" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">' + icons.menu + '</button><span class="user-pill">Admin · STF-04 · Gilbert</span><div class="topbar-spacer"></div><button class="button button-quiet quick-jump" data-action="quick-jump">' + icons.search + '<span>Quick Jump <span class="muted">(Ctrl+K)</span></span></button><span class="status-pill"><span class="status-dot"></span>LAN Offline</span><span class="countdown-pill">Backup <span id="backup-countdown">15:00</span></span><button class="theme-button" data-action="theme" aria-label="Toggle light or dark theme">' + (document.documentElement.classList.contains("dark") ? icons.sun : icons.moon) + '</button><button class="button" data-action="chat">' + icons.message + '<span>Chat</span></button><a class="button" href="sync.html">System</a><button class="button button-primary" data-action="new-order">' + icons.plus + '<span>New Order</span></button></header><main class="page-content">' + content + '</main><footer class="page-footer"><span>GILTECH Gfx Ent · Local-first ERP · v16.2</span><span id="footer-status">All changes saved locally</span></footer></div><button class="button floating-chat" data-action="chat">' + icons.message + '<span>Workshop Chat (1)</span></button><div class="toast-region" id="toast-region" aria-live="polite"></div><div id="overlay-root"></div></div>';
+    root.innerHTML = '<div class="app-shell"><aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark">G</span><span class="brand-copy"><span class="brand-name">GILTECH Gfx Ent</span><span class="brand-subtitle">Print & Finance · v16.2</span></span></a><nav id="primary-navigation" aria-label="Primary navigation">' + nav + '</nav><div class="sidebar-bottom"><strong>Workshop</strong><br>Local workspace · v16.2</div></aside><button class="sidebar-backdrop" data-action="sidebar-close" aria-label="Close navigation" tabindex="-1"></button><div class="main-area"><header class="topbar"><button class="icon-button" data-action="sidebar" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">' + icons.menu + '</button><span class="user-pill">Admin · STF-04 · Gilbert</span><div class="topbar-spacer"></div><button class="button button-quiet quick-jump" data-action="quick-jump">' + icons.search + '<span>Quick Jump <span class="muted">(Ctrl+K)</span></span></button><span class="status-pill"><span class="status-dot"></span>LAN Offline</span><span class="countdown-pill">Backup <span id="backup-countdown">15:00</span></span><button class="theme-button" data-action="theme" aria-label="Toggle light or dark theme">' + (document.documentElement.classList.contains("dark") ? icons.sun : icons.moon) + '</button><button class="button" data-action="chat">' + icons.message + '<span>Chat</span></button><div class="system-menu"><button class="button system-menu-trigger" type="button" data-action="system-menu-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="system-dropdown">' + icons.system + '<span>System</span>' + icons.chevron + '</button><div class="system-dropdown" id="system-dropdown" role="menu" aria-label="System actions" hidden><div class="system-menu-label">Quick actions</div><button class="system-menu-item" type="button" role="menuitem" data-action="backup-now"><span class="system-menu-icon">' + icons.backup + '</span><span><strong>Download backup</strong><small>Save a JSON copy of local data</small></span></button><button class="system-menu-item" type="button" role="menuitem" data-action="counter-sale"><span class="system-menu-icon">' + icons.sale + '</span><span><strong>Record counter sale</strong><small>Add a walk-in payment</small></span></button><button class="system-menu-item" type="button" role="menuitem" data-action="shop-expense"><span class="system-menu-icon">' + icons.sale + '</span><span><strong>Record expense</strong><small>Log an operating cost</small></span></button><div class="system-menu-divider"></div><a class="system-menu-item" role="menuitem" href="sync.html"><span class="system-menu-icon">' + icons.sync + '</span><span><strong>Sync & storage</strong><small>Backup settings and device sync</small></span><span class="system-menu-arrow">↗</span></a></div></div><button class="button button-primary" data-action="new-order">' + icons.plus + '<span>New Order</span></button></header><main class="page-content">' + content + '</main><footer class="page-footer"><span>GILTECH Gfx Ent · Local-first ERP · v16.2</span><span id="footer-status">All changes saved locally</span></footer></div><button class="button floating-chat" data-action="chat">' + icons.message + '<span>Workshop Chat (1)</span></button><div class="toast-region" id="toast-region" aria-live="polite"></div><div id="overlay-root"></div></div>';
   }
   renderShell();
+  var systemDropdown = document.getElementById("system-dropdown");
+  if (systemDropdown) {
+    var signOutDivider = document.createElement("div");
+    signOutDivider.className = "system-menu-divider";
+    systemDropdown.appendChild(signOutDivider);
+    var signOutLink = document.createElement("a");
+    signOutLink.className = "system-menu-item";
+    signOutLink.setAttribute("role", "menuitem");
+    signOutLink.href = "signin.html";
+    signOutLink.innerHTML = '<span class="system-menu-icon"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg></span><span><strong>Sign out</strong><small>Return to the sign-in screen</small></span>';
+    systemDropdown.appendChild(signOutLink);
+  }
   function toast(title, text, error) {
     var region = document.getElementById("toast-region");
     var node = document.createElement("div");
@@ -356,21 +372,21 @@
     if (roleSummary && roleSelect) roleSummary.textContent = roleSelect.value;
     if (lastCheck) lastCheck.textContent = get("giltech.syncLastCheck", "—");
   }
-  function openModal(title, formHtml, onSubmit) {
+  function openModal(title, formHtml, onSubmit, modalClass) {
     var overlay = document.getElementById("overlay-root");
-    overlay.innerHTML = '<div class="modal-backdrop" data-action="backdrop-close"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title">' + escapeHtml(title) + '</h2><button class="icon-button" data-action="close-overlay" aria-label="Close">' + icons.close + '</button></div><div class="modal-body">' + formHtml + '</div></section></div>';
+    overlay.innerHTML = '<div class="modal-backdrop" data-action="backdrop-close"><section class="modal' + (modalClass ? " " + modalClass : "") + '" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title">' + escapeHtml(title) + '</h2><button class="icon-button" data-action="close-overlay" aria-label="Close">' + icons.close + '</button></div><div class="modal-body">' + formHtml + '</div></section></div>';
     var form = overlay.querySelector("form");
     form.addEventListener("submit", function (event) { event.preventDefault(); var result = onSubmit(new FormData(form)); if (result !== false) overlay.innerHTML = ""; });
     var first = overlay.querySelector("input,select,textarea"); if (first) first.focus();
   }
   function newOrderModal() {
-    openModal("Create new order", '<form><div class="form-grid"><div class="field"><label>Client name</label><input class="input" name="client" required placeholder="Client or business"></div><div class="field"><label>Service</label><select class="select" name="service"><option>Commercial Printing</option><option>Embroidery</option><option>Large Format & Signage</option><option>Finishing & Binding</option><option>Design Services</option></select></div><div class="field"><label>Quantity</label><input class="input numeric" name="qty" type="number" min="1" value="1" required></div><div class="field"><label>Order total (GHS)</label><input class="input numeric" name="total" type="number" min="0" step=".01" required></div><div class="field"><label>Amount paid (GHS)</label><input class="input numeric" name="paid" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Due date</label><input class="input" name="due" type="date"></div><div class="field field-wide"><label>Order notes / item</label><input class="input" name="notes" placeholder="Product, size or finishing"></div></div><div class="form-actions"><button type="button" class="button" data-action="close-overlay">Cancel</button><button class="button button-primary" type="submit">Save order</button></div></form>', function (form) {
+    openModal("Create new order", '<form class="order-form"><p class="order-intro">Add the customer, production and payment details for this job.</p><section class="order-section"><div class="order-section-heading"><span class="order-step">01</span><div><h3>Customer & service</h3><p>Who is this job for, and what are we producing?</p></div></div><div class="form-grid"><div class="field"><label for="order-client">Client name <span class="required-mark">*</span></label><input id="order-client" class="input" name="client" required placeholder="Client or business"></div><div class="field"><label for="order-service">Service category</label><select id="order-service" class="select" name="service"><option>Commercial Printing</option><option>Embroidery</option><option>Large Format & Signage</option><option>Finishing & Binding</option><option>Design Services</option></select></div><div class="field"><label for="order-qty">Quantity</label><input id="order-qty" class="input numeric" name="qty" type="number" min="1" value="1" required></div><div class="field"><label for="order-due">Due date</label><input id="order-due" class="input" name="due" type="date"></div></div></section><section class="order-section"><div class="order-section-heading"><span class="order-step">02</span><div><h3>Pricing & payment</h3><p>Enter the job total and any advance received.</p></div></div><div class="form-grid"><div class="field"><label for="order-total">Order total <span class="field-unit">GHS</span> <span class="required-mark">*</span></label><input id="order-total" class="input numeric" name="total" type="number" min="0" step=".01" required placeholder="0.00"></div><div class="field"><label for="order-paid">Amount paid <span class="field-unit">GHS</span></label><input id="order-paid" class="input numeric" name="paid" type="number" min="0" step=".01" value="0"></div><div class="field field-wide"><label for="order-notes">Job description & specifications</label><textarea id="order-notes" class="input order-notes" name="notes" rows="2" placeholder="Product, size, finishing or artwork notes"></textarea></div></div></section><div class="form-actions"><button type="button" class="button" data-action="close-overlay">Cancel</button><button class="button button-primary order-submit" type="submit">' + icons.plus + ' Create order</button></div></form>', function (form) {
       var total = Number(form.get("total")), paid = Number(form.get("paid") || 0);
       if (paid > total) { toast("Check payment", "Amount paid cannot exceed the order total.", true); return false; }
       var jobs = state("jobs");
       jobs.unshift({ id: "JOB-" + Date.now(), client: String(form.get("client")).trim().toUpperCase(), service: String(form.get("notes") || form.get("service")).trim(), qty: Number(form.get("qty")), total: total, paid: paid, status: "Awaiting Artwork", date: new Date().toISOString().slice(0, 10), due: form.get("due") || "" });
       save(KEYS.jobs, jobs); refreshPage(); statusSaved(); toast("Order created", "The new order is now at the top of the Jobs queue."); return true;
-    });
+    }, "order-modal");
   }
   function actionModal(type) {
     var isSale = type === "sale";
@@ -477,10 +493,28 @@
     }
     toast(label === "archive" ? "Archive exported" : "Backup exported", label === "archive" ? "Year " + payload.archiveYear + " records were downloaded." : "A JSON copy of local ERP data was downloaded.");
   }
+  function closeSystemMenu(restoreFocus) {
+    var menu = document.getElementById("system-dropdown");
+    var trigger = document.querySelector(".system-menu-trigger");
+    if (menu) menu.hidden = true;
+    if (trigger) {
+      trigger.setAttribute("aria-expanded", "false");
+      if (restoreFocus) trigger.focus();
+    }
+  }
   document.addEventListener("click", function (event) {
+    var systemMenu = document.querySelector(".system-menu");
+    if (systemMenu && !systemMenu.contains(event.target)) closeSystemMenu(false);
     var target = event.target.closest("[data-action]");
     if (!target) return;
     var action = target.dataset.action;
+    if (action === "system-menu-toggle") {
+      var systemDropdown = document.getElementById("system-dropdown");
+      var isOpen = target.getAttribute("aria-expanded") === "true";
+      target.setAttribute("aria-expanded", isOpen ? "false" : "true");
+      systemDropdown.hidden = isOpen;
+      if (!isOpen) systemDropdown.querySelector('[role="menuitem"]').focus();
+    }
     if (action === "sidebar") {
       var mobileNavigation = window.matchMedia("(max-width: 760px)").matches;
       if (mobileNavigation) {
@@ -522,8 +556,8 @@
       var jobs = state("jobs"), job = jobs.find(function (row) { return row.id === target.dataset.id; });
       if (job && job.status !== "Completed") { job.status = "Completed"; save(KEYS.jobs, jobs); refreshPage(); statusSaved(); toast("Job completed", job.id + " has been marked complete."); }
     }
-    if (action === "counter-sale") actionModal("sale");
-    if (action === "shop-expense") actionModal("expense");
+    if (action === "counter-sale") { closeSystemMenu(false); actionModal("sale"); }
+    if (action === "shop-expense") { closeSystemMenu(false); actionModal("expense"); }
     if (action === "record-cash-taken") cashTakenModal(false);
     if (action === "cash-ledger") cashTakenModal(true);
     if (action === "machine-service") {
@@ -653,7 +687,7 @@
       openModal("Prepare debtor reminder", '<form><p>Prepare a follow-up for <strong>' + escapeHtml(reminderClient) + '</strong>.</p><div class="field"><label>Reminder message</label><textarea class="input" rows="4">Hello ' + escapeHtml(reminderClient) + ', please contact GILTECH Gfx Ent regarding your outstanding account balance.</textarea></div><p class="muted">This browser-only build does not send SMS or WhatsApp messages.</p><div class="form-actions"><button class="button button-primary" type="submit">Done</button></div></form>', function () { return true; });
     }
     if (action === "archive-split") exportLocalData("archive");
-    if (action === "backup-now") { exportLocalData("backup"); localStorage.setItem("giltech.backupAt", String(Date.now() + 15 * 60 * 1000)); updateBackup(); }
+    if (action === "backup-now") { closeSystemMenu(false); exportLocalData("backup"); localStorage.setItem("giltech.backupAt", String(Date.now() + 15 * 60 * 1000)); updateBackup(); }
   });
   document.addEventListener("input", function (event) {
     if (event.target.id === "jobs-search") renderJobs();
@@ -729,11 +763,23 @@
   }
   document.addEventListener("keydown", function (event) {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); jumpToJobs(); }
+    var menuItem = event.target.closest(".system-dropdown [role=\"menuitem\"]");
+    if (menuItem && (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Home" || event.key === "End")) {
+      var menuItems = Array.prototype.slice.call(document.querySelectorAll(".system-dropdown [role=\"menuitem\"]"));
+      var menuIndex = menuItems.indexOf(menuItem);
+      if (event.key === "Home") menuIndex = 0;
+      else if (event.key === "End") menuIndex = menuItems.length - 1;
+      else menuIndex = (menuIndex + (event.key === "ArrowDown" ? 1 : menuItems.length - 1)) % menuItems.length;
+      event.preventDefault();
+      menuItems[menuIndex].focus();
+    }
     if (event.key === "Escape") {
       document.getElementById("overlay-root").innerHTML = "";
       document.documentElement.classList.remove("mobile-nav-open");
       var navigationToggle = document.querySelector('[data-action="sidebar"]');
       if (navigationToggle) navigationToggle.setAttribute("aria-expanded", "false");
+      var systemTrigger = document.querySelector(".system-menu-trigger");
+      if (systemTrigger && systemTrigger.getAttribute("aria-expanded") === "true") closeSystemMenu(true);
     }
   });
   document.documentElement.classList.toggle("dark", localStorage.getItem("giltech.theme") === "dark");
